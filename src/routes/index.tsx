@@ -83,7 +83,7 @@ function Index() {
       customer.fulfillment === "Entrega" ? `Endereço: ${customer.address}` : "Retirada: combinar com a loja",
       `Total ilustrativo: ${money(cartTotal)}`,
       "Confirme disponibilidade, preço final, entrega e formas de pagamento, por favor."
-    ].join("\\n");
+    ].join("\n");
     window.open("https://wa.me/5562994897943?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
     setOrderError("");
   };
