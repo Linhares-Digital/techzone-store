@@ -1,23 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Site Mínimo" },
+      {
+        name: "description",
+        content: "Uma página em branco. Nada mais, nada menos.",
+      },
+      { property: "og:title", content: "Site Mínimo" },
+      {
+        property: "og:description",
+        content: "Uma página em branco. Nada mais, nada menos.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6">
+      <p className="text-sm uppercase tracking-[0.4em] text-muted-foreground">
+        nada
+      </p>
+      <h1 className="text-4xl font-light tracking-tight text-foreground sm:text-6xl">
+        Uma página vazia.
+      </h1>
+      <p className="max-w-sm text-center text-sm leading-relaxed text-muted-foreground">
+        É isso. Sem menu, sem botões, sem enfeite.
+      </p>
+    </main>
   );
 }
