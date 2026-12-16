@@ -120,7 +120,7 @@ function Index() {
       </section>
 
       <footer className="tz-footer"><a className="tz-logo" href="#"><span className="tz-logo-icon"><Cpu size={22} /></span><span>TECH<span>ZONE</span><small>STORE / DIGITAL EXPERIENCE</small></span></a><p>Tecnologia que move o seu mundo.</p><small>© 2026 TECHZONE STORE. TODOS OS DIREITOS RESERVADOS.</small></footer>
-      <a className="tz-whatsapp" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20atendimento%20da%20TechZone%20Store" target="_blank" rel="noreferrer" aria-label="Atendimento pelo WhatsApp"><MessageCircle size={23} /></a>
+      <a className="tz-whatsapp" href="#catalogo" aria-label="Explorar catálogo de produtos"><ShoppingBag size={23} /></a>
       {cartOpen && <div className="tz-drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="tz-cart-drawer" onClick={(event) => event.stopPropagation()}><div className="tz-drawer-head"><div><div className="tz-eyebrow">SUA COMPRA</div><h2>Sacola <span>({cartCount})</span></h2></div><button onClick={() => setCartOpen(false)} aria-label="Fechar sacola"><X /></button></div><div className="tz-cart-empty"><ShoppingBag size={35} /><h3>Sua sacola está vazia</h3><p>Os itens adicionados aparecerão aqui. A finalização de pedidos será ativada junto ao backend e ao gateway de pagamento.</p><button className="tz-primary-btn" onClick={() => { setCartOpen(false); scrollToCatalog(); }}>EXPLORAR PRODUTOS</button></div></aside></div>}
     </main>
   );
